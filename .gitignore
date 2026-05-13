@@ -1,0 +1,22 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local configuration
+.env
+.env.*
+
+# Generated and temporary files
+.tmp/
+**/output/
+*.sb3
+uv.lock
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

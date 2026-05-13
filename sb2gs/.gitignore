@@ -1,0 +1,13 @@
+# 排除虚拟环境
+sb2gs_env/
+.venv/
+venv/
+.env
+
+# 排除 Python 缓存
+__pycache__/
+*.py[cod]
+
+# 排除编译生成的二进制文件
+*.sb3
+uv.lock
