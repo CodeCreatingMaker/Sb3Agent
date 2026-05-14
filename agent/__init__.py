@@ -40,11 +40,13 @@ from .practice_agent import (
     generate_feedback,
     update_memory,
 )
+from .code_generator import CodeGeneratorPipeline, PipelineResult
 
 __all__ = [
     "AgentFinalResponse",
     "AgentState",
     "AgentStatus",
+    "CodeGeneratorPipeline",
     "DecisionResult",
     "DiffItem",
     "DiffReportData",
@@ -52,6 +54,7 @@ __all__ = [
     "EvaluationReport",
     "EvaluationResultData",
     "MemorySnapshot",
+    "PipelineResult",
     "PracticeAgent",
     "Severity",
     "ToolName",

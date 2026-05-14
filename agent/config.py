@@ -56,15 +56,28 @@ class AgentConfig:
     evaluator: EvaluatorConfig = field(default_factory=EvaluatorConfig)
     goboscript_bin: Path = field(default_factory=lambda: Path(""))
     language_docs_dir: Path = field(default_factory=lambda: Path(""))
+    sb2gs_src_dir: Path = field(default_factory=lambda: Path(""))
+    ai_to_gs_dir: Path = field(default_factory=lambda: Path(""))
     max_repair_attempts: int = 6
     max_conversation_turns: int = 5
 
     def __post_init__(self):
-        if not self.goboscript_bin or not self.goboscript_bin.exists():
+        def _is_unset(p: Path) -> bool:
+            return str(p) in ("", ".")
+
+        if _is_unset(self.goboscript_bin) or not self.goboscript_bin.exists():
             candidate = self.project_root / "gsTosb3" / "goboscript.exe"
             if candidate.exists():
                 self.goboscript_bin = candidate
-        if not self.language_docs_dir or not self.language_docs_dir.exists():
+        if _is_unset(self.language_docs_dir) or not self.language_docs_dir.exists():
             candidate = self.project_root / "gsTosb3" / "language"
             if candidate.exists():
                 self.language_docs_dir = candidate
+        if _is_unset(self.sb2gs_src_dir) or not self.sb2gs_src_dir.exists():
+            candidate = self.project_root / "sb2gs" / "src"
+            if candidate.exists():
+                self.sb2gs_src_dir = candidate
+        if _is_unset(self.ai_to_gs_dir) or not self.ai_to_gs_dir.exists():
+            candidate = self.project_root / "gsTosb3" / "AIToGs"
+            if candidate.exists():
+                self.ai_to_gs_dir = candidate
