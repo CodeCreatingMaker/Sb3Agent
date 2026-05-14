@@ -21,7 +21,7 @@ except Exception:
 
 
 def parse_args() -> argparse.Namespace:
-    default_data_dir = Path(__file__).resolve().parent / "data"
+    default_data_dir = Path(__file__).resolve().parent.parent.parent / "data" / "gs_Files"
     parser = argparse.ArgumentParser(
         description="Auto generate+repair GS files until sb3 compile succeeds"
     )
@@ -87,7 +87,7 @@ def resolve_project_targets(targets: list[Path]) -> list[Path]:
 
 def run_compile(project_dir: Path) -> tuple[int, str]:
     script = Path(__file__).resolve().parent / "batch_build.py"
-    output_dir = Path(__file__).resolve().parent / "output"
+    output_dir = Path(__file__).resolve().parent.parent.parent / "output"
     cmd = [sys.executable, str(script), str(project_dir), "--output-dir", str(output_dir)]
     result = subprocess.run(cmd, capture_output=True, text=True)
     output = (result.stdout or "") + "\n" + (result.stderr or "")

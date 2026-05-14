@@ -103,7 +103,9 @@ class CodeGeneratorPipeline:
             return result
 
         if output_sb3 is None:
-            output_sb3 = input_sb3.parent / f"{input_sb3.stem}_generated.sb3"
+            out_dir = self.config.output_dir
+            out_dir.mkdir(parents=True, exist_ok=True)
+            output_sb3 = out_dir / f"{input_sb3.stem}_generated.sb3"
 
         tmp_dir = None
         try:
@@ -178,7 +180,9 @@ class CodeGeneratorPipeline:
             return result
 
         if output_sb3 is None:
-            output_sb3 = input_sb3.parent / f"{input_sb3.stem}_generated.sb3"
+            out_dir = self.config.output_dir
+            out_dir.mkdir(parents=True, exist_ok=True)
+            output_sb3 = out_dir / f"{input_sb3.stem}_generated.sb3"
 
         tmp_dir = None
         try:

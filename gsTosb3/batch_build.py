@@ -68,16 +68,17 @@ def build_projects(projects: list[Path], output_dir: Path, binary: Path) -> None
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    _root = Path(__file__).resolve().parent.parent
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("data"),
-        help="Directory containing goboscript projects (default: data)",
+        default=_root / "data" / "gs_Files",
+        help="Directory containing goboscript projects (default: data/gs_Files)",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("output"),
+        default=_root / "output",
         help="Directory to store generated sb3 files (default: output)",
     )
     parser.add_argument(

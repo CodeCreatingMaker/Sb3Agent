@@ -59,6 +59,10 @@ AgentT/
 │   ├── config.py            # 配置
 │   ├── llm_tools.py         # LLM 调用工具（修复时使用）
 │   └── __init__.py
+├── data/
+│   ├── sb3_Files/           # 所有输入 .sb3 文件存放处
+│   └── gs_Files/            # 所有 gs 工程存放处
+├── output/                  # 所有生成的 .sb3 文件输出目录
 ├── sb2gs/
 │   └── src/sb2gs/           # sb2gs 源码
 ├── gsTosb3/
@@ -104,7 +108,7 @@ pipeline = CodeGeneratorPipeline(config)
 ```python
 result = pipeline.run(
     input_sb3=Path("path/to/input.sb3"),   # 必填：输入 .sb3 文件
-    output_sb3=Path("path/to/output.sb3"), # 可选：输出路径，默认 input_generated.sb3
+    output_sb3=Path("path/to/output.sb3"), # 可选：输出路径，默认 output/{stem}_generated.sb3
     work_dir=Path("path/to/workspace"),    # 可选：中间 gs 工程目录，默认临时目录
     keep_work_dir=False,                   # 可选：是否保留中间目录，默认 False
 )
@@ -159,7 +163,7 @@ pipeline = CodeGeneratorPipeline()
 
 # 执行代码生成
 result = pipeline.run_with_repair(
-    input_sb3=Path(r"E:\projects\my_scratch_project.sb3"),
+    input_sb3=Path(r"E:\AI_Project\AgentT\data\sb3_Files\my_scratch_project.sb3"),
     max_retries=3,
 )
 
@@ -179,8 +183,8 @@ else:
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 |------|------|------|--------|------|
-| `input_sb3` | `Path` | 是 | — | 输入的 .sb3 文件路径 |
-| `output_sb3` | `Path \| None` | 否 | `{input_stem}_generated.sb3` | 输出 .sb3 文件路径 |
+| `input_sb3` | `Path` | 是 | — | 输入的 .sb3 文件路径（建议放在 `data/sb3_Files/`） |
+| `output_sb3` | `Path \| None` | 否 | `output/{input_stem}_generated.sb3` | 输出 .sb3 文件路径 |
 | `work_dir` | `Path \| None` | 否 | 系统临时目录 | 中间 gs 工程存放目录 |
 | `keep_work_dir` | `bool` | 否 | `False` | 是否保留中间工程目录 |
 | `max_retries` | `int` | 否 | `3` | 编译失败时最大修复重试次数（仅 `run_with_repair`） |

@@ -28,16 +28,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="集成脚本：从模型获取gs文件 -> 生成sb3文件"
     )
+    _root = Path(__file__).resolve().parent.parent
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("data"),
-        help="项目所在目录 (默认: data)",
+        default=_root / "data" / "gs_Files",
+        help="项目所在目录 (默认: data/gs_Files)",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("output"),
+        default=_root / "output",
         help="sb3输出目录 (默认: output)",
     )
     parser.add_argument(
@@ -73,10 +74,14 @@ def main() -> int:
 
     success = True
 
+    _root = Path(__file__).resolve().parent.parent
+    _default_data = _root / "data" / "gs_Files"
+    _default_output = _root / "output"
+
     # 第一步：从模型获取gs文件
     if not args.skip_fetch:
         fetch_cmd = ["python", "fetch_from_model.py"]
-        if args.data_dir != Path("data"):
+        if args.data_dir != _default_data:
             fetch_cmd.extend(["--data-dir", str(args.data_dir)])
         if args.config:
             fetch_cmd.extend(["--config", str(args.config)])
@@ -92,9 +97,9 @@ def main() -> int:
     # 第二步：生成sb3文件
     if not args.skip_build:
         build_cmd = ["python", "batch_build.py"]
-        if args.data_dir != Path("data"):
+        if args.data_dir != _default_data:
             build_cmd.extend(["--data-dir", str(args.data_dir)])
-        if args.output_dir != Path("output"):
+        if args.output_dir != _default_output:
             build_cmd.extend(["--output-dir", str(args.output_dir)])
 
         success = run_command(build_cmd, "第二步：生成sb3文件")

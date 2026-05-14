@@ -195,8 +195,8 @@ config = AgentConfig()
 agent = PracticeAgent(config)
 
 response = agent.process_submission(
-    student_dir=Path("data/CatchGame"),
-    answer_dir=Path("answers/CatchGame"),
+    student_dir=Path("data/gs_Files/CatchGame"),
+    answer_dir=Path("data/gs_Files/CatchGame_answer"),
     session_id="student_001",
 )
 

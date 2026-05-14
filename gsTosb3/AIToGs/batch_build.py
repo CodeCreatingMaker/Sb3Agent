@@ -96,7 +96,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("data"),
+        default=Path(__file__).resolve().parent.parent.parent / "data" / "gs_Files",
         help="Directory containing goboscript projects (default: data)",
     )
     parser.add_argument(
@@ -122,7 +122,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    output_dir = args.output_dir or (Path(__file__).resolve().parent / "output")
+    output_dir = args.output_dir or (Path(__file__).resolve().parent.parent.parent / "output")
     data_dir: Path = args.data_dir
     if not data_dir.exists():
         print(f"[batch-build] Data directory '{data_dir}' does not exist", file=sys.stderr)

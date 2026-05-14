@@ -24,7 +24,7 @@ pip install requests
 
 ### 2.2 目录结构要求
 
-默认从 `data` 目录读取项目。每个项目目录应包含：
+默认从 `data/gs_Files` 目录读取项目。每个项目目录应包含：
 - `goboscript.toml`
 - 若干 `.gs`
 - 可选 `assets/`
@@ -32,7 +32,7 @@ pip install requests
 示例：
 
 ```text
-data/
+data/gs_Files/
   Skipiste/
     goboscript.toml
     stage.gs
@@ -64,13 +64,13 @@ python fetch_from_model_v2.py
 ### 3.2 只处理指定项目
 
 ```bash
-python fetch_from_model_v2.py data/Skipiste
+python fetch_from_model_v2.py data/gs_Files/Skipiste
 ```
 
 ### 3.3 一次处理多个指定项目
 
 ```bash
-python fetch_from_model_v2.py data/Skipiste data/Papagei
+python fetch_from_model_v2.py data/gs_Files/Skipiste data/gs_Files/Papagei
 ```
 
 ### 3.4 指定数据目录
@@ -90,7 +90,7 @@ python fetch_from_model_v2.py --debug
 ## 4. 命令行参数说明
 
 - `--data-dir`
-  - 项目根目录，默认 `data`
+  - 项目根目录，默认 `data/gs_Files`
   - 示例：`--data-dir test/data`
 
 - `--config`
@@ -125,13 +125,13 @@ python fetch_from_model_v2.py --debug
 ### 步骤 1：先生成 `.gs`
 
 ```bash
-python fetch_from_model_v2.py --data-dir data --debug
+python fetch_from_model_v2.py --data-dir data/gs_Files --debug
 ```
 
 ### 步骤 2：再编译验证
 
 ```bash
-python batch_build.py data
+python batch_build.py data/gs_Files
 ```
 
 如果你在 `test` 目录做隔离测试：
@@ -176,13 +176,13 @@ python test/batch_build.py --data-dir test/data
 ## 7. Windows 示例（Conda 环境）
 
 ```powershell
-D:/AI/anaconda/envs/pytorch39/python.exe fetch_from_model_v2.py data/Skipiste --debug
+D:/AI/anaconda/envs/pytorch39/python.exe fetch_from_model_v2.py data/gs_Files/Skipiste --debug
 ```
 
 批量示例：
 
 ```powershell
-D:/AI/anaconda/envs/pytorch39/python.exe fetch_from_model_v2.py --data-dir data --debug
+D:/AI/anaconda/envs/pytorch39/python.exe fetch_from_model_v2.py --data-dir data/gs_Files --debug
 ```
 
 ---
@@ -190,5 +190,5 @@ D:/AI/anaconda/envs/pytorch39/python.exe fetch_from_model_v2.py --data-dir data 
 ## 8. 注意事项
 
 - 脚本会直接覆盖目标项目中的 `.gs` 文件，建议先做好备份或使用 Git。
-- 若只想在测试区验证，请使用 `test/data`。
+- 若只想在测试区验证，请使用独立的测试目录。
 - 生成成功不代表一定可编译，务必执行编译步骤确认。

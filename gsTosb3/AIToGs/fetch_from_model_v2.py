@@ -904,8 +904,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("data"),
-        help="项目所在目录 (默认: data)",
+        default=Path(__file__).resolve().parent.parent.parent / "data" / "gs_Files",
+        help="项目所在目录 (默认: data/gs_Files)",
     )
     parser.add_argument(
         "--config",

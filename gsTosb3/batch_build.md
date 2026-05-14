@@ -1,6 +1,6 @@
 # 批量构建脚本使用指南
 
-本文档介绍如何使用 `tools/batch_build.py` 将位于 `data/` 目录下的多个 goboscript 项目（从 `.sb3` 转换而来）批量编译为存放在 `output/` 目录中的 `.sb3` 文件。
+本文档介绍如何使用 `tools/batch_build.py` 将位于 `data/gs_Files/` 目录下的多个 goboscript 项目（从 `.sb3` 转换而来）批量编译为存放在 `output/` 目录中的 `.sb3` 文件。
 
 ## 目标
 
@@ -10,7 +10,7 @@
 
 1. Python 3.8 及以上版本
 2. Rust 工具链（用于编译 goboscript 可执行文件）
-3. 已克隆 goboscript 仓库，并将各项目放在 `data/` 目录下
+3. 已克隆 goboscript 仓库，并将各项目放在 `data/gs_Files/` 目录下
 
 每个项目目录必须包含 `goboscript.toml`，并存放 `stage.gs` 以及所有角色的 `.gs` 脚本。
 
@@ -24,7 +24,7 @@ python batch_build.py
 
 默认行为：
 
-- 读取 `data/` 作为源目录
+- 读取 `data/gs_Files/` 作为源目录
 - 将结果写入 `output/` 目录
 - 使用 goboscript 的 `release` 构建配置
 
@@ -43,7 +43,7 @@ python batch_build.py
 
 | 参数 | 功能说明 |
 | --- | --- |
-| `--data-dir PATH` | 指定自定义项目源目录，默认值为 `data/`。 |
+| `--data-dir PATH` | 指定自定义项目源目录，默认值为 `data/gs_Files/`。 |
 | `--output-dir PATH` | 指定 `.sb3` 输出目录，默认值为 `output/`。 |
 | `--mode {debug,release}` | 选择使用 `cargo` 的哪种构建配置，默认值为 `release`。 |
 | `project ...` | 指定一个或多个项目路径，仅构建这些项目；若不提供，则会扫描 `data-dir` 下的所有子目录，凡是含有 `goboscript.toml` 的目录都会被构建。 |
@@ -51,7 +51,7 @@ python batch_build.py
 ### 仅构建部分项目
 
 ```bash
-python tools/batch_build.py data/Fangen data/Pong
+python tools/batch_build.py data/gs_Files/Fangen data/gs_Files/Pong
 ```
 
 ### 自定义目录

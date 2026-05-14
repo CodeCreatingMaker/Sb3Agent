@@ -58,6 +58,9 @@ class AgentConfig:
     language_docs_dir: Path = field(default_factory=lambda: Path(""))
     sb2gs_src_dir: Path = field(default_factory=lambda: Path(""))
     ai_to_gs_dir: Path = field(default_factory=lambda: Path(""))
+    sb3_input_dir: Path = field(default_factory=lambda: Path(""))
+    gs_projects_dir: Path = field(default_factory=lambda: Path(""))
+    output_dir: Path = field(default_factory=lambda: Path(""))
     max_repair_attempts: int = 6
     max_conversation_turns: int = 5
 
@@ -81,3 +84,9 @@ class AgentConfig:
             candidate = self.project_root / "gsTosb3" / "AIToGs"
             if candidate.exists():
                 self.ai_to_gs_dir = candidate
+        if _is_unset(self.sb3_input_dir):
+            self.sb3_input_dir = self.project_root / "data" / "sb3_Files"
+        if _is_unset(self.gs_projects_dir):
+            self.gs_projects_dir = self.project_root / "data" / "gs_Files"
+        if _is_unset(self.output_dir):
+            self.output_dir = self.project_root / "output"

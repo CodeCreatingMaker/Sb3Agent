@@ -330,17 +330,17 @@ Remember:
 
 1. **测试单个项目**
    ```bash
-   python fetch_from_model.py data/FruitCatching-15 --debug
+   python fetch_from_model.py data/gs_Files/FruitCatching-15 --debug
    ```
 
 2. **查看生成的文件**
    ```bash
-   cat data/FruitCatching-15/Apple.gs
+   cat data/gs_Files/FruitCatching-15/Apple.gs
    ```
 
 3. **验证文件格式**
    ```bash
-   python -c "import sys; code=open('data/FruitCatching-15/Apple.gs').read(); print('GS关键字:', any(kw in code for kw in ['when', 'move', 'repeat']))"
+   python -c "import sys; code=open('data/gs_Files/FruitCatching-15/Apple.gs').read(); print('GS关键字:', any(kw in code for kw in ['when', 'move', 'repeat']))"
    ```
 
 4. **测试完整构建**
